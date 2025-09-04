@@ -13,39 +13,30 @@
             vr-mode-ui="enabled: false;"
             loading-screen="enabled: false;"
             renderer="logarithmicDepthBuffer: true;"
-            arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;"
+            arjs="sourceType: webcam; debugUIEnabled: false;"
             id="scene"
             embedded
             gesture-detector
         >
             <a-assets>
                 <a-asset-item
-                    id="animated-asset"
+                    id="cloud-asset"
                     src="assets/asset.glb"
                 ></a-asset-item>
             </a-assets>
 
-            <a-marker
-                id="animated-marker"
-                type="pattern"
-                preset="custom"
-                url="assets/marker.patt"
-                raycaster="objects: .clickable"
-                emitevents="true"
-                cursor="fuse: false; rayOrigin: mouse;"
-                id="markerA"
-            >
+        
                 <a-entity
                     id="bowser-model"
-                    scale="0.0033686876942356663 0.0033686876942356663 0.0033686876942356663"
-                    animation-mixer="loop: repeat"
+                    scale="1.5 1.5 1.5"
                     gltf-model="#animated-asset"
                     class="clickable"
                     gesture-handler
                 ></a-entity>
-            </a-marker>
+          
 
-            <a-entity camera></a-entity>
+            <a-entity id="rig" camera look-controls>
+                <a-entity id="cloud-model" gltf-model="#cloud-asset" position="0 0 -6" scale="0.5 0.5 0.5" class="clickable" gesture-handler ></a-entity></a-entity>
         </a-scene>
     </body>
 </html>
